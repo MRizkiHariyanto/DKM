@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Keuangan (Admin) | Web DKM Masjid Abdul Latif Ad'diran</title>
+    {% extends "bootstrap/base.html" %}
+    {% block styles %}
+        {{super()}}
+        <link rel="stylesheet" href="{{ url_for('static', filename='global.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='admin_keuangan.css') }}">
+    {% endblock %}
+</head>
+<body>
+    {% block content %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">DKM Masjid Abdul Latif Ad'diran</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('profil') }}">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('jadwal') }}">Jadwal Kegiatan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('kontak') }}">Kontak</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('donasi_yasinan') }}">Donasi Makanan Yasinan</a></li>
+                    <li class="nav-item dropdown active">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownUser" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Admin
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownUser">
+                            <h6 class="dropdown-header">Panel Admin</h6>
+                            <a class="dropdown-item" href="{{ url_for('admin_tambah_kegiatan') }}">Tambah Kegiatan</a>
+                            <a class="dropdown-item" href="{{ url_for('kelola_inventaris') }}">Kelola Inventaris</a>
+                            <a class="dropdown-item" href="{{ url_for('kelola_keuangan') }}">Kelola Keuangan</a>
+                            <a class="dropdown-item" href="{{ url_for('kelola_donasi_yasinan') }}">Kelola Donasi Yasinan</a>
+                            <a class="dropdown-item" href="{{ url_for('donasi_admin') }}">Informasi Donasi</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Kelola Keuangan DKM Abdul Latif Ad'diran</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} mt-3">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section>
+            <h3>Tambah Transaksi Keuangan</h3>
+            <form method="POST">
+                <div class="form-group">
+                    <label for="tanggal">Tanggal:</label>
+                    <input type="date" class="form-control" id="tanggal" name="tanggal" required>
+                </div>
+                <div class="form-group">
+                    <label for="jenis">Jenis Transaksi:</label>
+                    <select class="form-control" id="jenis" name="jenis" required>
+                        <option value="Pemasukan">Pemasukan</option>
+                        <option value="Pengeluaran">Pengeluaran</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="keterangan">Keterangan:</label>
+                    <input type="text" class="form-control" id="keterangan" name="keterangan" required>
+                </div>
+                <div class="form-group">
+                    <label for="jumlah">Jumlah (Rp):</label>
+                    <input type="number" step="0.01" class="form-control" id="jumlah" name="jumlah" min="0" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Catat Transaksi</button>
+            </form>
+        </section>
+
+        <section>
+            <h3>Ringkasan Keuangan</h3>
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Total Pemasukan
+                    <span class="badge badge-success badge-pill">Rp {{ "{:,.2f}".format(pemasukan_total) }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Total Pengeluaran
+                    <span class="badge badge-danger badge-pill">Rp {{ "{:,.2f}".format(pengeluaran_total) }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <strong>Saldo Akhir</strong>
+                    <span class="badge badge-primary badge-pill"><strong>Rp {{ "{:,.2f}".format(saldo) }}</strong></span>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Riwayat Transaksi</h3>
+            {% if keuangan_list %}
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Jenis</th>
+                            <th>Keterangan</th>
+                            <th>Jumlah (Rp)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaksi in keuangan_list %}
+                        <tr>
+                            <td>{{ transaksi.tanggal.strftime('%d %B %Y') }}</td>
+                            <td>
+                                <span class="badge {% if transaksi.jenis == 'Pemasukan' %}badge-success{% else %}badge-danger{% endif %}">
+                                    {{ transaksi.jenis }}
+                                </span>
+                            </td>
+                            <td>{{ transaksi.keterangan }}</td>
+                            <td>{{ "{:,.2f}".format(transaksi.jumlah) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="alert alert-info">Belum ada riwayat transaksi keuangan.</p>
+            {% endif %}
+        </section>
+    </div>
+    {% endblock %}
+
+    {% block scripts %}
+        {{ super() }}
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,335 @@
+/* File: static/global.css */
+/* CSS dasar yang akan dimuat di SEMUA halaman */
+
+:root {
+    --primary-color: #4CAF50;    /* Hijau: Warna utama, untuk tombol, highlight */
+    --secondary-color: #37474F;   /* Biru-Abu Gelap: Warna navbar, header tabel, teks utama */
+    --accent-color: #FFC107;     /* Kuning Amber: Warna aksen, badge warning */
+    --light-bg: #F8F9FA;         /* Abu-abu Sangat Terang: Latar belakang halaman */
+    --card-bg: #FFFFFF;          /* Putih: Latar belakang kartu/section */
+    --text-color: #212529;       /* Hitam Pekat: Warna teks umum */
+    --light-text-color: #6C757D; /* Abu-abu Sedang: Warna teks sekunder/muted */
+    --border-color: #DEE2E6;     /* Abu-abu Terang: Warna border halus */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08); /* Shadow kecil */
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1); /* Shadow sedang */
+    --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.15); /* Shadow besar */
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Menggunakan font Inter (jika dimuat atau fallback ke sans-serif) */
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased; /* Membuat font terlihat lebih halus */
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Navbar Styling */
+.navbar {
+    background-color: var(--secondary-color) !important;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 50px;
+    padding: 1rem 1.5rem;
+    border-radius: 0 0 15px 15px;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #ffffff !important;
+    letter-spacing: -0.5px;
+}
+
+.navbar-nav {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-nav .nav-item {
+    position: relative; /* Kembali ke relative untuk active state border bawah */
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+    margin: 0 12px;
+    padding: 0.7rem 1.4rem;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    text-decoration: none !important;
+    font-size: 1rem !important;
+    overflow: visible; 
+    z-index: auto; 
+}
+
+/* Menghilangkan efek garis bergerak (pseudo-element) */
+.navbar-nav .nav-link::before {
+    content: none;
+}
+
+/* Gaya untuk link hover */
+.navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1); /* Background transparan lebih halus */
+    transform: translateY(0); /* Hapus efek naik saat hover */
+    box-shadow: none; /* Hapus shadow saat hover */
+}
+
+/* Gaya untuk item menu yang sedang aktif */
+.navbar-nav .nav-item.active > .nav-link {
+    color: #ffffff !important;
+    background-color: transparent !important; /* Hapus background solid hijau */
+    box-shadow: none; /* Hapus shadow */
+    transform: translateY(0); /* Hapus efek naik */
+    
+    /* Indikator aktif yang lebih halus: border bawah */
+    border-bottom: 3px solid var(--primary-color); /* Garis hijau di bawah */
+    padding-bottom: calc(0.7rem - 3px); /* Sesuaikan padding agar tidak bergeser */
+    border-radius: 0; /* Hapus border radius di bawah */
+}
+
+/* Pastikan visited link juga seragam */
+.navbar-nav .nav-item .nav-link:visited {
+    color: rgba(255, 255, 255, 0.8) !important;
+    background-color: transparent !important;
+    text-decoration: none !important;
+}
+
+/* Override untuk visited link yang juga aktif/hovered */
+.navbar-nav .nav-item .nav-link:visited:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.navbar-nav .nav-item .nav-link:visited.active {
+    color: #ffffff !important;
+    background-color: transparent !important; /* Pastikan juga transparan untuk visited active */
+}
+
+
+/* Dropdown Menu Styling */
+.dropdown-menu {
+    background-color: var(--secondary-color);
+    border: none;
+    box-shadow: var(--shadow-lg);
+    border-radius: 10px;
+    padding: 0.75rem 0;
+    min-width: 240px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    display: block;
+    visibility: hidden;
+    flex-direction: column; 
+    align-items: flex-start; 
+    display: flex; 
+    
+    position: absolute; 
+    top: 100%; 
+    left: 0; 
+    margin-left: 0; 
+}
+
+.navbar-nav .nav-item.dropdown.show .dropdown-menu {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+.dropdown-item {
+    color: rgba(255, 255, 255, 0.9) !important;
+    padding: 0.8rem 1.8rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    white-space: nowrap;
+    font-size: 0.95rem !important;
+    width: 100%; 
+    text-align: left; 
+}
+
+.dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+}
+
+/* Tombol Toggler (untuk mobile) */
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    transition: border-color 0.3s ease;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255, 255, 255, 0.9)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+}
+
+
+/* General Container and Section Styling */
+.container {
+    padding-top: 20px;
+    padding-bottom: 50px;
+}
+
+h1 {
+    color: var(--secondary-color);
+    margin-top: 20px;
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-size: 2.2rem;
+}
+
+section {
+    background-color: var(--card-bg);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-md);
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+
+h2, h3, h4, h5, h6 {
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 10px;
+    font-weight: 500;
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.alert-success { background-color: #D4EDDA; color: #155724; border-color: #C3E6CB; }
+.alert-danger { background-color: #F8D7DA; color: #721C24; border-color: #F5C6CB; }
+.alert-info { background-color: #D1ECF1; color: #0C5460; border-color: #BEE5EB; }
+.alert-warning { background-color: #FFF3CD; color: #856404; border-color: #FFEBA0; }
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #43A047;
+    border-color: #43A047;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+    background-color: var(--light-text-color);
+    border-color: var(--light-text-color);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #5A6268;
+    border-color: #5A6268;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Form Styling */
+.form-group label {
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 0.6rem;
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1rem;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.03);
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+/* Tables */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+}
+
+.table thead th {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    font-weight: 600;
+    border-bottom: none;
+    padding: 1.2rem 1.5rem;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #F5F7F8;
+}
+
+.table tbody tr:hover {
+    background-color: #E8F5E9;
+    cursor: pointer;
+}
+
+.table td, .table th {
+    padding: 1rem 1.5rem;
+    vertical-align: middle;
+}
+
+/* Badges */
+.badge {
+    padding: .7em 1em;
+    border-radius: 1.2rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Footer (opsional, jika ditambahkan di HTML) */
+footer {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    padding: 35px 0;
+    text-align: center;
+    margin-top: 60px;
+    box-shadow: 0 -4px 15px rgba(0,0,0,.1);
+    border-radius: 15px 15px 0 0;
+}

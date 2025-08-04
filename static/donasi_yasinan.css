@@ -1,0 +1,94 @@
+/* File: static/donasi_yasinan.css */
+/* CSS khusus untuk halaman donasi_yasinan.html */
+
+.donasi-card {
+    border-radius: 15px; /* Lebih melengkung */
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-height: 220px; /* Tinggi minimum kartu lebih besar */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--card-bg);
+}
+
+.donasi-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-lg);
+}
+
+.donasi-card .card-title {
+    font-size: 1.5rem; /* Ukuran judul lebih besar */
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.donasi-card .badge {
+    font-size: 0.95rem; /* Ukuran badge lebih besar */
+    padding: 0.7em 1.2em;
+    border-radius: 1.5rem; /* Lebih bulat */
+    margin-bottom: 15px;
+}
+
+.donasi-card .card-text {
+    font-size: 1rem;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+/* Warna status kartu */
+.donasi-card.card-available {
+    background-color: #E8F5E9; /* Hijau muda */
+    border-color: var(--primary-color);
+}
+
+.donasi-card.card-available .card-title {
+    color: var(--primary-color);
+}
+
+.donasi-card.card-taken {
+    background-color: #FFFDE7; /* Kuning sangat muda */
+    border-color: var(--accent-color);
+}
+.donasi-card.card-taken .card-title {
+    color: var(--accent-color);
+}
+
+.donasi-card.card-done {
+    background-color: #ECEFF1; /* Abu-abu sangat muda */
+    border-color: var(--light-text-color);
+}
+.donasi-card.card-done .card-title {
+    color: var(--light-text-color);
+}
+
+/* Gaya Modal */
+.modal-content {
+    border-radius: 15px;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    background-color: var(--primary-color);
+    color: white;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.modal-title {
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 20px 30px;
+}

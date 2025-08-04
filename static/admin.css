@@ -1,0 +1,119 @@
+/* File: static/admin.css */
+/* CSS umum untuk semua halaman admin */
+
+h1 {
+    color: var(--secondary-color);
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+h3 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+section {
+    background-color: var(--card-bg);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-md);
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+
+form {
+    background-color: var(--card-bg);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 40px;
+    border: 1px solid var(--border-color);
+}
+
+.form-group {
+    margin-bottom: 1.5rem; /* Jarak antar form group lebih besar */
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--secondary-color);
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #43A047;
+    border-color: #43A047;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+    background-color: var(--light-text-color);
+    border-color: var(--light-text-color);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #5A6268;
+    border-color: #5A6268;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 15px; /* Lebih melengkung */
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    margin-top: 40px; /* Jarak lebih jauh dari section atas */
+    border: 1px solid var(--border-color);
+}
+
+table thead th {
+    background-color: var(--secondary-color);
+    color: white;
+    font-weight: 600;
+    border-bottom: none;
+    padding: 1.2rem 1.5rem;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #F5F7F8;
+}
+
+table tbody tr:hover {
+    background-color: #E8F5E9;
+    cursor: pointer;
+}
+
+table td, table th {
+    padding: 1rem 1.5rem;
+    vertical-align: middle;
+}
+
+.badge {
+    padding: .7em 1em;
+    border-radius: 1.2rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+}

@@ -1,0 +1,42 @@
+/* File: static/profil.css */
+/* CSS khusus untuk halaman profil.html */
+
+/* Section styling sudah di global.css */
+
+/* Card Pengurus */
+.card {
+    border-radius: 15px; /* Lebih melengkung */
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-img-top {
+    height: 250px; /* Tinggi gambar pengurus lebih besar */
+    object-fit: cover;
+    width: 100%;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.card-body {
+    padding: 1.8rem; /* Padding lebih besar */
+    text-align: center;
+}
+
+.card-title {
+    font-size: 1.5rem; /* Ukuran font judul lebih besar */
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.card-text strong {
+    color: var(--text-color);
+    font-size: 1.1rem; /* Ukuran font jabatan lebih besar */
+}

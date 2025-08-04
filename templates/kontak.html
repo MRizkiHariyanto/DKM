@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak DKM | Web DKM Masjid Abdul Latif Ad'diran</title>
+    {% extends "bootstrap/base.html" %}
+    {% block styles %}
+        {{super()}}
+        <link rel="stylesheet" href="{{ url_for('static', filename='global.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='kontak.css') }}">
+    {% endblock %}
+</head>
+<body>
+    {% block content %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">DKM Masjid Abdul Latif Ad'diran</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('profil') }}">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('jadwal') }}">Jadwal Kegiatan</a></li>
+                    <li class="nav-item active"><a class="nav-link" href="{{ url_for('kontak') }}">Kontak <span class="sr-only">(current)</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('donasi_yasinan') }}">Donasi Makanan Yasinan</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownUser" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Admin
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownUser">
+                            <h6 class="dropdown-header">Panel Admin</h6>
+                            <a class="dropdown-item" href="{{ url_for('admin_tambah_kegiatan') }}">Tambah Kegiatan</a>
+                            <a class="dropdown-item" href="{{ url_for('kelola_inventaris') }}">Kelola Inventaris</a>
+                            <a class="dropdown-item" href="{{ url_for('kelola_keuangan') }}">Kelola Keuangan</a>
+                            <a class="dropdown-item" href="{{ url_for('kelola_donasi_yasinan') }}">Kelola Donasi Yasinan</a>
+                            <a class="dropdown-item" href="{{ url_for('donasi_admin') }}">Informasi Donasi</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Kontak DKM Masjid Abdul Latif Ad'diran</h1>
+
+        <section>
+            <h3>Informasi Kontak</h3>
+            <p>Jika Anda memiliki pertanyaan, saran, atau ingin berpartisipasi dalam kegiatan masjid, jangan ragu untuk menghubungi kami:</p>
+            <ul>
+                <li><strong>Nomor Telepon Sekretariat:</strong> +62 8XX XXXX XXXX (Ganti dengan nomor DKM)</li>
+                <li><strong>Email:</strong> dkm.masjidabdulatifaddiran@email.com (Ganti dengan email DKM)</li>
+                <li><strong>Alamat Masjid:</strong> Jl. Contoh Raya No. 123, Komplek Pamulang Permai, Pamulang, Tangerang Selatan.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Lokasi Masjid</h3>
+            <p>Anda bisa menemukan lokasi kami melalui peta di bawah ini:</p>
+            <div class="embed-responsive embed-responsive-16by9">
+                <iframe class="embed-responsive-item" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.2676882299837!2d106.74411607498777!3d-6.363984362241517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ede4b25658e3%3A0x6b4a3c1a8d0b5c1!2sPamulang%20University!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="mt-2 text-muted text-center">*(Lokasi peta ini contoh Universitas Pamulang. Ganti dengan koordinat masjidmu!)*</p>
+        </section>
+
+    </div>
+    {% endblock %}
+
+    {% block scripts %}
+        {{ super() }}
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* File: static/index.css */
+/* CSS khusus untuk halaman index.html (Beranda) */
+
+.welcome-section {
+    background-color: var(--card-bg);
+    padding: 50px; /* Padding lebih besar */
+    border-radius: 15px;
+    margin-bottom: 40px;
+    text-align: center;
+    box-shadow: var(--shadow-lg); /* Shadow lebih kuat */
+    border: 1px solid var(--border-color);
+}
+
+.welcome-section h1 {
+    font-size: 2.8rem; /* Ukuran judul lebih besar */
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.welcome-section p {
+    font-size: 1.2rem; /* Ukuran paragraf lebih besar */
+    color: var(--text-color);
+    max-width: 800px; /* Lebar maksimum paragraf */
+    margin: 0 auto 2rem auto; /* Pusatkan paragraf */
+}
+
+.list-group-item {
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 15px;
+    padding: 20px 25px; /* Padding lebih besar */
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    background-color: var(--card-bg);
+}
+
+.list-group-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.list-group-item h5 {
+    color: var(--secondary-color);
+    font-size: 1.3rem;
+    margin-bottom: 0.6rem;
+}
+
+.list-group-item small.text-muted {
+    font-size: 0.95rem;
+    color: var(--light-text-color) !important;
+}
+
+.list-group-item p {
+    margin-bottom: 0.6rem;
+    font-size: 1rem;
+}
+
+/* Gaya khusus untuk kolom inventaris di index */
+.col-md-4 section {
+    min-height: 280px; /* Agar tingginya seragam */
+}

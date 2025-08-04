@@ -1,0 +1,34 @@
+/* File: static/kontak.css */
+/* CSS khusus untuk halaman kontak.html */
+
+/* Section styling sudah di global.css */
+
+ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 20px;
+}
+
+
+ul li strong {
+    color: var(--primary-color);
+    margin-right: 10px; /* Jarak lebih jauh */
+    font-weight: 700; /* Lebih tebal */
+}
+
+.embed-responsive {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    margin-top: 25px; /* Jarak dari teks di atasnya */
+    border: 1px solid var(--border-color);
+}
+
+iframe {
+    border: none;
+}
+
+.text-muted {
+    font-size: 0.95rem; /* Ukuran font muted */
+    color: var(--light-text-color) !important;
+}

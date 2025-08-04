@@ -1,0 +1,121 @@
+/* File: static/jadwal.css */
+/* CSS khusus untuk halaman jadwal.html */
+
+/* Kontainer Jadwal Salat */
+.row.justify-content-center {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px; /* Jarak antar kartu lebih besar */
+}
+
+/* Gaya Kartu Waktu Salat */
+.prayer-time-card {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 30px 20px; /* Padding lebih besar */
+    border-radius: 20px; /* Lebih melengkung */
+    text-align: center;
+    box-shadow: var(--shadow-lg); /* Shadow lebih kuat */
+    flex: 1 1 calc(20% - 40px); /* 5 kartu per baris di desktop, responsif */
+    max-width: 200px; /* Lebar maksimum kartu lebih besar */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px; /* Tinggi minimum kartu lebih besar */
+    border: 1px solid rgba(255,255,255,0.3); /* Border putih transparan */
+}
+
+@media (max-width: 1199.98px) { /* Large devices (desktops, 992px and up) */
+    .prayer-time-card {
+        flex: 1 1 calc(25% - 40px); /* 4 kartu per baris */
+    }
+}
+
+@media (max-width: 991.98px) { /* Medium devices (tablets, 768px and up) */
+    .prayer-time-card {
+        flex: 1 1 calc(33.33% - 40px); /* 3 kartu per baris */
+    }
+}
+
+@media (max-width: 767.98px) { /* Small devices (landscape phones, 576px and up) */
+    .prayer-time-card {
+        flex: 1 1 calc(50% - 40px); /* 2 kartu per baris */
+        max-width: 180px;
+        padding: 25px 15px;
+    }
+}
+
+@media (max-width: 575.98px) { /* Extra small devices (portrait phones, less than 576px) */
+    .prayer-time-card {
+        flex: 1 1 100%; /* 1 kartu per baris */
+        max-width: 250px; /* Lebar maksimum untuk mobile */
+        margin: 0 auto; /* Pusatkan kartu */
+    }
+}
+
+
+.prayer-time-card:hover {
+    transform: translateY(-10px); /* Lebih naik saat hover */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); /* Shadow lebih kuat saat hover */
+}
+
+/* Gaya Ikon */
+.prayer-icon {
+    font-size: 4rem; /* Ukuran ikon lebih besar */
+    color: rgba(255, 255, 255, 0.95); /* Warna ikon lebih solid */
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2); /* Sedikit shadow pada ikon */
+}
+
+/* Gaya Nama Salat */
+.prayer-name {
+    font-size: 1.6rem; /* Nama salat lebih besar */
+    font-weight: 700; /* Lebih tebal */
+    margin-bottom: 8px;
+    color: white;
+}
+
+/* Gaya Waktu Salat */
+.prayer-time-value {
+    font-size: 2.2rem; /* Waktu salat sangat besar */
+    font-weight: 800; /* Sangat tebal */
+    color: white;
+    margin-bottom: 0;
+    letter-spacing: 1px; /* Sedikit jarak antar angka */
+}
+
+/* Tabel Kegiatan Lainnya */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 15px; /* Lebih melengkung */
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    margin-top: 40px; /* Jarak lebih jauh dari section atas */
+    border: 1px solid var(--border-color);
+}
+
+table thead th {
+    background-color: var(--secondary-color);
+    color: white;
+    font-weight: 600;
+    border-bottom: none;
+    padding: 1.5rem 1.8rem; /* Padding lebih besar */
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #F5F7F8; /* Warna selang-seling */
+}
+
+table tbody tr:hover {
+    background-color: #E8F5E9; /* Warna hijau muda saat hover */
+    cursor: pointer;
+}
+
+table td, table th {
+    padding: 1.2rem 1.8rem; /* Padding lebih besar */
+    vertical-align: middle;
+}

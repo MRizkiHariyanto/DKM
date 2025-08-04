@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donasi Makanan Yasinan | Web DKM Masjid Abdul Latif Ad'diran</title>
+    {% extends "bootstrap/base.html" %}
+    {% block styles %}
+        {{super()}}
+        <link rel="stylesheet" href="{{ url_for('static', filename='global.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='donasi_yasinan.css') }}">
+    {% endblock %}
+</head>
+<body>
+    {% block content %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">DKM Masjid Abdul Latif Ad'diran</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('profil') }}">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('jadwal') }}">Jadwal Kegiatan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('kontak') }}">Kontak</a></li>
+                    <li class="nav-item active"><a class="nav-link" href="{{ url_for('donasi_yasinan') }}">Donasi Makanan Yasinan</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownUser" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Admin
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownUser">
+                            <h6 class="dropdown-header">Panel Admin</h6>
+                            <a class="dropdown-item" href="{{ url_for('admin_tambah_kegiatan') }}">Tambah Kegiatan</a>
+                            <a class="dropdown-item" href="{{ url_for('kelola_inventaris') }}">Kelola Inventaris</a>
+                            <a class="dropdown-item" href="{{ url_for('kelola_keuangan') }}">Kelola Keuangan</a>
+                            <a class="dropdown-item" href="{{ url_for('kelola_donasi_yasinan') }}">Kelola Donasi Yasinan</a>
+                            <a class="dropdown-item" href="{{ url_for('donasi_admin') }}">Informasi Donasi</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Donasi Makanan Yasinan</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} mt-3">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section>
+            <h3>Jadwal Donasi yang Tersedia</h3>
+            <p class="text-muted">Pilih tanggal Yasinan yang ingin Anda isi donasi makanannya.</p>
+
+            {% if upcoming_slots %}
+                <div class="row">
+                    {% for slot in upcoming_slots %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card donasi-card {{ 'card-available' if slot.status == 'Tersedia' else ('card-taken' if slot.status == 'Sudah Diambil' else 'card-done') }}">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">{{ slot.tanggal_yasinan.strftime('%A, %d %B %Y') }}</h5>
+                                {% if slot.status == 'Tersedia' %}
+                                    <span class="badge badge-success mb-3">Tersedia</span>
+                                    <p class="card-text">Slot donasi ini masih tersedia.</p>
+                                    <button type="button" class="btn btn-primary btn-sm mt-2" data-toggle="modal" data-target="#claimModal" data-slot-id="{{ slot.id }}" data-tanggal="{{ slot.tanggal_yasinan.strftime('%d %B %Y') }}">
+                                        Ambil Jadwal Ini
+                                    </button>
+                                {% elif slot.status == 'Sudah Diambil' %}
+                                    <span class="badge badge-warning mb-3">Sudah Diambil</span>
+                                    <p class="card-text">Sudah diklaim oleh: <strong>{{ slot.nama_donatur|default('Anonim', true) }}</strong></p>
+                                    <small class="text-muted">{{ slot.keterangan_donatur|default('Belum ada keterangan', true) }}</small>
+                                {% else %} {# Selesai #}
+                                    <span class="badge badge-secondary mb-3">Selesai</span>
+                                    <p class="card-text">Donasi telah dilaksanakan.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="alert alert-info">Belum ada jadwal donasi Yasinan yang tersedia. Mohon cek kembali nanti.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <!-- Modal untuk Klaim Slot Donasi -->
+    <div class="modal fade" id="claimModal" tabindex="-1" role="dialog" aria-labelledby="claimModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="claimModalLabel">Klaim Jadwal Donasi Makanan Yasinan</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form method="POST" action="{{ url_for('donasi_yasinan') }}">
+                    <div class="modal-body">
+                        <input type="hidden" name="slot_id" id="modal-slot-id">
+                        <p>Anda akan mengklaim jadwal donasi untuk tanggal: <strong id="modal-tanggal-yasinan"></strong></p>
+                        <div class="form-group">
+                            <label for="nama_donatur">Nama Lengkap:</label>
+                            <input type="text" class="form-control" id="nama_donatur" name="nama_donatur" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="no_hp_donatur">Nomor Telepon (WhatsApp):</label>
+                            <input type="tel" class="form-control" id="no_hp_donatur" name="no_hp_donatur" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="keterangan_donatur">Keterangan Donasi (misal: "Nasi kotak 50 porsi", "Snack & Minum"):</label>
+                            <textarea class="form-control" id="keterangan_donatur" name="keterangan_donatur" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Klaim Sekarang</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% endblock %}
+
+    {% block scripts %}
+        {{ super() }}
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+        <script>
+            $('#claimModal').on('show.bs.modal', function (event) {
+                var button = $(event.relatedTarget);
+                var slotId = button.data('slot-id');
+                var tanggalYasinan = button.data('tanggal'); 
+                
+                var modal = $(this);
+                modal.find('#modal-slot-id').val(slotId);
+                modal.find('#modal-tanggal-yasinan').text(tanggalYasinan);
+            });
+        </script>
+    {% endblock %}
+</body>
+</html>

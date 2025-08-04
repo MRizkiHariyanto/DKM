@@ -1,0 +1,24 @@
+/* File: static/admin_keuangan.css */
+/* CSS khusus untuk halaman kelola_keuangan.html */
+
+.list-group-item.d-flex {
+    font-size: 1.1rem;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+    border-radius: 10px; /* Lebih melengkung */
+    margin-bottom: 15px; /* Jarak antar item */
+    box-shadow: var(--shadow-sm);
+    background-color: var(--card-bg);
+}
+
+.list-group-item .badge {
+    min-width: 120px;
+    text-align: right;
+    font-size: 1rem;
+    padding: .8em 1.2em;
+    border-radius: 1.5rem;
+}
+
+.list-group-item.badge-success { background-color: var(--primary-color); color: white; }
+.list-group-item.badge-danger { background-color: #E74C3C; color: white; } /* Merah lebih soft */
+.list-group-item.badge-primary { background-color: var(--secondary-color); color: white; }

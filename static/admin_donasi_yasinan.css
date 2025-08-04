@@ -1,0 +1,48 @@
+/* File: static/admin_donasi_yasinan.css */
+/* CSS khusus untuk halaman kelola_donasi_yasinan.html */
+
+/* Gaya khusus untuk tabel admin donasi */
+table th, table td {
+    white-space: nowrap; /* Mencegah teks wrapping */
+}
+
+table td:nth-child(1) { /* Kolom Tanggal */
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+table td .badge {
+    min-width: 90px; /* Lebar minimum badge status */
+}
+
+/* Gaya untuk sel kolom Aksi */
+table td:last-child {
+    /* Menggunakan flexbox untuk menata tombol */
+    display: flex;
+    flex-wrap: wrap; /* Agar tombol bisa wrap ke bawah di layar kecil */
+    gap: 8px; /* Jarak antar tombol, sedikit diperbesar */
+    align-items: center; /* Pusatkan secara vertikal */
+    justify-content: flex-start; /* Sejajarkan ke kiri */
+    padding-top: 10px; /* Padding atas lebih besar */
+    padding-bottom: 10px; /* Padding bawah lebih besar */
+    min-width: 150px; /* PERBAIKAN: Berikan lebar minimum untuk kolom Aksi */
+    max-width: 250px; /* PERBAIKAN: Berikan lebar maksimum agar tidak terlalu lebar di desktop */
+}
+
+/* Gaya untuk tombol aksi di tabel */
+table td .btn-sm {
+    /* Hapus margin-right dan margin-bottom karena sudah pakai gap di parent flexbox */
+    /* margin-right: 8px; */
+    /* margin-bottom: 8px; */
+    padding: 0.5rem 1rem; /* Padding lebih pas */
+    font-size: 0.85rem; /* Ukuran font sedikit lebih besar */
+    border-radius: 8px; /* Lebih melengkung */
+    flex-shrink: 0; /* Mencegah tombol menyusut terlalu banyak */
+}
+
+/* Gaya khusus untuk form hapus yang inline */
+table td form {
+    display: inline-block; /* Pastikan form tetap inline */
+    margin: 0; /* Hapus margin default form */
+    padding: 0; /* Hapus padding default form */
+}

@@ -1,0 +1,52 @@
+/* File: static/auth.css */
+/* CSS khusus untuk halaman signup.html dan signin.html */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 150px); /* Sesuaikan tinggi agar di tengah halaman */
+    padding: 20px;
+}
+
+.auth-card {
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    max-width: 450px; /* Lebar maksimum kartu login/daftar */
+    width: 100%;
+}
+
+.auth-card h1 {
+    color: var(--secondary-color);
+    font-size: 2rem;
+    margin-bottom: 25px;
+}
+
+.auth-card .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-card .btn-block {
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.auth-card p {
+    font-size: 0.95rem;
+    margin-top: 20px;
+    color: var(--light-text-color);
+}
+
+.auth-card p a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-card p a:hover {
+    text-decoration: underline;
+}
